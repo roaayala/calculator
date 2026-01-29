@@ -1,0 +1,29 @@
+*,
+*::after,
+*::before {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+.main {
+	width: 400px;
+	margin: 0 auto;
+	height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.container {
+	background-color: antiquewhite;
+	padding: 1rem;
+	display: flex;
+	flex-direction: column;
+}
+
+.screen {
+	background-color: white;
+	margin-bottom: 1rem;
+	padding: 0.25rem;
+}
