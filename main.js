@@ -3,15 +3,14 @@ const buttons = document.querySelectorAll('.btn');
 
 displayScreen.textContent = '0';
 let displayScreenTextContent = '';
-let firstNumber;
-let secondNumber;
-let operator;
+let numbers = ['', ''];
+let operators = ['+', '-', '*', '='];
 
 buttons.forEach((button) => {
 	button.addEventListener('click', (event) => {
 		const key = event.target.textContent;
-		displayScreenTextContent += key;
-		displayScreen.textContent = displayScreenTextContent;
+		const operator = operators.find((operator) => operator === key);
+		console.log(operator);
 	});
 });
 
