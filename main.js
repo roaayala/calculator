@@ -3,10 +3,9 @@ const buttons = document.querySelectorAll('.btn');
 
 const calculator = {
 	displayScreenValue: '',
-	leftSide: 0,
-	rightSide: 0,
+	prev: '',
+	current: '',
 	operator: null,
-	isRightSide: false,
 };
 
 buttons.forEach((button) =>
@@ -14,12 +13,7 @@ buttons.forEach((button) =>
 		// is number?
 		if (event.target.classList.contains('number')) {
 			const number = event.target.textContent;
-			if (!calculator.operator) {
-				calculator.displayScreenValue += number;
-				calculator.leftSide = Number(String(number));
-				console.log(calculator.displayScreenValue);
-				console.log(leftSide);
-			}
+			calculator.current += number;
 		}
 
 		// is dot?
@@ -30,10 +24,16 @@ buttons.forEach((button) =>
 		// is operator?
 		if (event.target.classList.contains('operator')) {
 			const operator = event.target.textContent;
-			calculator.operator = operator;
+			if (event.target.classList.contains('operator') === '=') {
+			}
 
-			// calculator.displayScreenValue += operator;
-			// console.log(calculator.displayScreenValue);
+			if (calculator.operator === null) {
+				calculator.prev = calculator.current;
+				calculator.current = '';
+				calculator.operator = operator;
+			} else {
+				calculator.operator = operator;
+			}
 		}
 
 		// is delete button?
@@ -45,6 +45,10 @@ buttons.forEach((button) =>
 		if (event.target.classList.contains('clear')) {
 			console.log(event.target.textContent);
 		}
+		console.log('cal dis ' + calculator.displayScreenValue);
+		console.log('cal prev ' + calculator.prev);
+		console.log('cal current ' + calculator.current);
+		console.log('cal operator ' + calculator.operator);
 	}),
 );
 
