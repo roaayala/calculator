@@ -9,12 +9,24 @@ buttons.forEach((button) =>
 		}
 
 		// is dot?
+		if (event.target.classList.contains('dot')) {
+			console.log(event.target.textContent);
+		}
 
 		// is operator?
+		if (event.target.classList.contains('operator')) {
+			console.log(event.target.textContent);
+		}
 
 		// is delete button?
+		if (event.target.classList.contains('delete')) {
+			console.log(event.target.textContent);
+		}
 
 		// is clear button?
+		if (event.target.classList.contains('clear')) {
+			console.log(event.target.textContent);
+		}
 	}),
 );
 
