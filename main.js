@@ -1,18 +1,22 @@
 const displayScreen = document.querySelector('.screen');
 const buttons = document.querySelectorAll('.btn');
 
-displayScreen.textContent = '0';
-let displayScreenTextContent = '';
-let numbers = ['', ''];
-let operators = ['+', '-', '*', '='];
-
-buttons.forEach((button) => {
+buttons.forEach((button) =>
 	button.addEventListener('click', (event) => {
-		const key = event.target.textContent;
-		const operator = operators.find((operator) => operator === key);
-		console.log(operator);
-	});
-});
+		// is number?
+		if (event.target.classList.contains('number')) {
+			console.log(event.target.textContent);
+		}
+
+		// is dot?
+
+		// is operator?
+
+		// is delete button?
+
+		// is clear button?
+	}),
+);
 
 function updateScreen() {}
 
