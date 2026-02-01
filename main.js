@@ -52,14 +52,16 @@ buttons.forEach((button) =>
 
 		// is calculate button?
 		if (event.target.classList.contains('calculate')) {
-			calculator.current = `${operate(
-				calculator.prev,
-				calculator.current,
-				calculator.operator,
-			)}`;
-			calculator.prev = '';
-			calculator.operator = null;
-			updateUI();
+			if (calculator.prev) {
+				calculator.current = `${operate(
+					calculator.prev,
+					calculator.current,
+					calculator.operator,
+				)}`;
+				calculator.prev = '';
+				calculator.operator = null;
+				updateUI();
+			}
 		}
 
 		// is delete button?
@@ -77,6 +79,13 @@ buttons.forEach((button) =>
 function updateUI() {
 	calculator.displayScreenValue = calculator.current;
 	displayScreen.textContent = calculator.displayScreenValue;
+}
+
+function debug() {
+	console.log(`displayScreen is ${calculator.displayScreenValue}`);
+	console.log(`prev is ${calculator.prev}`);
+	console.log(`current is ${calculator.current}`);
+	console.log(`operator is ${calculator.operator}`);
 }
 
 function reset() {
