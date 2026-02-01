@@ -14,16 +14,14 @@ buttons.forEach((button) =>
 		if (event.target.classList.contains('number')) {
 			const number = event.target.textContent;
 			calculator.current += number;
-			calculator.displayScreenValue = calculator.current;
-			displayScreen.textContent = calculator.displayScreenValue;
+			updateUI();
 		}
 
 		// is dot?
 		if (event.target.classList.contains('dot')) {
 			const dot = event.target.textContent;
 			calculator.current += dot;
-			calculator.displayScreenValue = calculator.current;
-			displayScreen.textContent = calculator.displayScreenValue;
+			updateUI();
 		}
 
 		// is operator?
@@ -61,8 +59,7 @@ buttons.forEach((button) =>
 			)}`;
 			calculator.prev = '';
 			calculator.operator = null;
-			calculator.displayScreenValue = calculator.current;
-			displayScreen.textContent = calculator.displayScreenValue;
+			updateUI();
 		}
 
 		// is delete button?
@@ -72,24 +69,21 @@ buttons.forEach((button) =>
 
 		// is clear button?
 		if (event.target.classList.contains('clear')) {
-			displayScreen.textContent = calculator.displayScreenValue;
 			reset();
 		}
-		console.log('cal dis ' + calculator.displayScreenValue);
-		console.log('cal prev ' + calculator.prev);
-		console.log('cal current ' + calculator.current);
-		console.log('cal operator ' + calculator.operator);
 	}),
 );
 
-function updateUI() {}
+function updateUI() {
+	calculator.displayScreenValue = calculator.current;
+	displayScreen.textContent = calculator.displayScreenValue;
+}
 
 function reset() {
 	calculator.displayScreenValue = '0';
 	calculator.prev = '';
 	calculator.current = '';
 	calculator.operator = null;
-
 	displayScreen.textContent = calculator.displayScreenValue;
 }
 
