@@ -18,7 +18,8 @@ buttons.forEach((button) =>
 
 		// is dot?
 		if (event.target.classList.contains('dot')) {
-			console.log(event.target.textContent);
+			const dot = event.target.textContent;
+			calculator.current += dot;
 		}
 
 		// is operator?
