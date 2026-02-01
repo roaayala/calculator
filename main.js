@@ -24,16 +24,38 @@ buttons.forEach((button) =>
 		// is operator?
 		if (event.target.classList.contains('operator')) {
 			const operator = event.target.textContent;
-			if (event.target.classList.contains('operator') === '=') {
-			}
 
 			if (calculator.operator === null) {
 				calculator.prev = calculator.current;
 				calculator.current = '';
 				calculator.operator = operator;
-			} else {
+			}
+
+			if (operator && calculator.current) {
+				calculator.current = `${operate(
+					calculator.prev,
+					calculator.current,
+					calculator.operator,
+				)}`;
+				calculator.prev = calculator.current;
+				calculator.current = '';
+				calculator.operator = null;
+			}
+
+			if (operator) {
 				calculator.operator = operator;
 			}
+		}
+
+		// is calculate button?
+		if (event.target.classList.contains('calculate')) {
+			calculator.current = `${operate(
+				calculator.prev,
+				calculator.current,
+				calculator.operator,
+			)}`;
+			calculator.prev = '';
+			calculator.operator = null;
 		}
 
 		// is delete button?
@@ -55,20 +77,23 @@ buttons.forEach((button) =>
 function updateScreen() {}
 
 function operate(x, y, operator) {
+	const numberOne = Number(x);
+	const numberTwo = Number(y);
+
 	if (operator === '+') {
-		add(x, y);
+		return add(numberOne, numberTwo);
 	}
 
 	if (operator === '-') {
-		subtract(x, y);
+		return subtract(numberOne, numberTwo);
 	}
 
 	if (operator === '*') {
-		multiply(x, y);
+		return multiply(numberOne, numberTwo);
 	}
 
 	if (operator === '/') {
-		divide(x, y);
+		return divide(numberOne, numberTwo);
 	}
 }
 
