@@ -66,7 +66,9 @@ buttons.forEach((button) =>
 
 		// is delete button?
 		if (event.target.classList.contains('delete')) {
-			console.log(event.target.textContent);
+			if (calculator.current.length > 0) {
+				calculator.current = calculator.current.slice(0, -1);
+			}
 		}
 
 		// is clear button?
