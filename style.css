@@ -27,3 +27,30 @@
 	margin-bottom: 1rem;
 	padding: 0.25rem;
 }
+
+.buttons {
+	display: flex;
+	gap: 0.25rem;
+}
+
+.group-one {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.group-two {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.btn {
+	border: none;
+	font-family: inherit;
+	font-size: 2rem;
+	display: block;
+	height: 5rem;
+	width: 5rem;
+	padding: 0.25rem;
+}
