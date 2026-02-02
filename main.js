@@ -68,6 +68,12 @@ buttons.forEach((button) =>
 		if (event.target.classList.contains('delete')) {
 			if (calculator.current.length > 0) {
 				calculator.current = calculator.current.slice(0, -1);
+				updateUI();
+			}
+
+			if (calculator.current.length === 0) {
+				calculator.current = '0';
+				updateUI();
 			}
 		}
 
