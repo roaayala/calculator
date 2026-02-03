@@ -7,7 +7,7 @@
 }
 
 .main {
-	/* width: 400px; */
+	width: 400px;
 	margin: 0 auto;
 	height: 100vh;
 	display: flex;
@@ -17,7 +17,7 @@
 
 .container {
 	background-color: antiquewhite;
-	padding: 1rem;
+	padding: 2rem;
 	display: flex;
 	flex-direction: column;
 }
@@ -25,32 +25,26 @@
 .screen {
 	background-color: white;
 	margin-bottom: 1rem;
-	padding: 0.25rem;
+	padding: 1rem;
+	font-size: 2rem;
+	text-align: right;
 }
 
 .buttons {
 	display: flex;
-	gap: 0.25rem;
-}
-
-.group-one {
-	display: flex;
+	justify-content: center;
 	flex-wrap: wrap;
-	gap: 1rem;
-}
-
-.group-two {
-	display: flex;
-	flex-direction: column;
 	gap: 1rem;
 }
 
 .btn {
 	border: none;
+	border-radius: 0.5rem;
+	background-color: white;
 	font-family: inherit;
-	font-size: 2rem;
+	font-size: 1.5rem;
+	width: 20%;
+	height: 3.5rem;
 	display: block;
-	height: 5rem;
-	width: 5rem;
 	padding: 0.25rem;
 }
