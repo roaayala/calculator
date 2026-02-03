@@ -41,11 +41,8 @@ buttons.forEach((button) =>
 					calculator.operator,
 				)}`;
 				calculator.prev = calculator.current;
+				displayScreen.textContent = calculator.prev;
 				calculator.current = '';
-				calculator.operator = null;
-			}
-
-			if (operator) {
 				calculator.operator = operator;
 			}
 		}
